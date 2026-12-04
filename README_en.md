@@ -112,5 +112,8 @@ cd swapr-trans
 
 ---
 
+## 🤝 Community & Acknowledgments
+Special thanks to the [LINUX DO](https://linux.do) community for feedback, testing, and support.
+
 ## ⚖️ License
 This project is open-sourced under the [MIT License](LICENSE).

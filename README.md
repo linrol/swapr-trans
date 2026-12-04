@@ -108,6 +108,9 @@ brew install linrol/tap/swapr-trans
 ./scripts/install.sh
 ```
 
+## 🤝 社区支持与友链
+感谢 [LINUX DO](https://linux.do) 社区与广大佬友的建议、反馈与支持！
+
 ## ⚖️ 许可证
 本项目基于 [MIT License](LICENSE) 开源。
 
