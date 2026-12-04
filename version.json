@@ -1,7 +1,7 @@
 {
-  "version": "1.0.2",
-  "commit": "8884014",
-  "date": "2026-10-27",
-  "message": "feat: implement TeamsWake-style auto update mechanism with version.json",
-  "dmgUrl": "https://github.com/linrol/swapr-trans/releases/download/v1.0.2/SwaprTrans-1.0.2.dmg"
+  "version": "1.0.6",
+  "commit": "v1.0.6",
+  "date": "2026-12-04",
+  "message": "release: v1.0.6 with Vocabulary Manager, Pro License System (Creem), and updated website links",
+  "dmgUrl": "https://github.com/linrol/swapr-trans/releases/download/v1.0.6/SwaprTrans-1.0.6.dmg"
 }
