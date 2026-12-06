@@ -1,7 +1,7 @@
 {
-  "version": "1.0.7",
-  "commit": "v1.0.7",
+  "version": "1.0.8",
+  "commit": "v1.0.8",
   "date": "2026-12-06",
-  "message": "release: v1.0.7 with persistent code signing so macOS Accessibility permissions survive future updates",
-  "dmgUrl": "https://github.com/linrol/swapr-trans/releases/download/v1.0.7/SwaprTrans-1.0.7.dmg"
+  "message": "release: v1.0.8 with persistent code signing so macOS Accessibility permissions survive future updates",
+  "dmgUrl": "https://github.com/linrol/swapr-trans/releases/download/v1.0.8/SwaprTrans-1.0.8.dmg"
 }
