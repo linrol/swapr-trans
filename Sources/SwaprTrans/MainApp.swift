@@ -1,13 +1,71 @@
 import SwiftUI
 import AppKit
+import ApplicationServices
 import SwaprTransKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// One-time smooth migration for legacy ad-hoc (v1.0.6 and earlier) users upgrading to a
+    /// persistent-certificate build (via in-app update, DMG drag, or Homebrew).
+    /// Clears the stale cdhash-bound zombie TCC entry once so macOS can cleanly prompt for re-approval,
+    /// after which all future releases signed with the same certificate retain Accessibility automatically.
+    private func migrateLegacyAdHocAccessibilityIfNeeded() {
+        let migratedKey = "swapr_trans_tcc_migrated_signed_cert"
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: migratedKey) else { return }
+
+        let bundlePath = Bundle.main.bundlePath
+        guard bundlePath.hasSuffix(".app"),
+              hasCertificateAuthority(bundlePath: bundlePath) else {
+            return
+        }
+
+        let isExistingInstall =
+            defaults.object(forKey: "swapr_trans_favorites_enabled") != nil ||
+            defaults.object(forKey: "swapr_trans_enabled") != nil
+
+        defaults.set(true, forKey: migratedKey)
+
+        if isExistingInstall && !AXIsProcessTrusted() {
+            let bundleId = Bundle.main.bundleIdentifier ?? "com.linrol.SwaprTrans"
+            let reset = Process()
+            reset.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")
+            reset.arguments = ["reset", "Accessibility", bundleId]
+            reset.standardOutput = Pipe()
+            reset.standardError = Pipe()
+            try? reset.run()
+            reset.waitUntilExit()
+
+            let promptKey = "AXTrustedCheckOptionPrompt" as CFString
+            let options = [promptKey: true] as CFDictionary
+            _ = AXIsProcessTrustedWithOptions(options)
+        }
+    }
+
+    private func hasCertificateAuthority(bundlePath: String) -> Bool {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/codesign")
+        process.arguments = ["-dvv", bundlePath]
+        let stderrPipe = Pipe()
+        process.standardOutput = Pipe()
+        process.standardError = stderrPipe
+        do {
+            try process.run()
+            process.waitUntilExit()
+            let output = String(data: stderrPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            return output.contains("Authority=")
+        } catch {
+            return false
+        }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Run as an accessory app: no Dock icon, stays in the menu bar
         NSApp.setActivationPolicy(.accessory)
         ProcessInfo.processInfo.disableAutomaticTermination("SwaprTrans MenuBar Daemon")
         ProcessInfo.processInfo.disableSuddenTermination()
+
+        // Must run before setting first-launch UserDefaults keys below
+        migrateLegacyAdHocAccessibilityIfNeeded()
 
         // Enable favorites by default for standalone SwaprTrans menu bar app
         if UserDefaults.standard.object(forKey: "swapr_trans_favorites_enabled") == nil {

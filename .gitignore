@@ -6,3 +6,4 @@ xcuserdata/
 *.xcworkspace
 /dist
 /.idea/
+/.signing/

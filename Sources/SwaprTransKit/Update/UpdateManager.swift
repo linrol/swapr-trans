@@ -209,16 +209,28 @@ public final class UpdateManager: NSObject, ObservableObject {
         hdiutil attach "/tmp/SwaprTrans_update.dmg" -mountpoint "$TMP_MOUNT" -nobrowse -quiet
 
         if [ -d "$TMP_MOUNT/SwaprTrans.app" ]; then
-            rm -rf "$TARGET_APP"
-            cp -R "$TMP_MOUNT/SwaprTrans.app" "$TARGET_APP"
+            OLD_AUTH=$(codesign -dvv "$TARGET_APP" 2>&1 | grep '^Authority=' | head -n 1 || true)
+            NEW_AUTH=$(codesign -dvv "$TMP_MOUNT/SwaprTrans.app" 2>&1 | grep '^Authority=' | head -n 1 || true)
 
-            # Re-apply designated requirement code signature if developer certificate exists on this machine
-            DR_REQ='designated => identifier "com.linrol.SwaprTrans"'
-            if security find-identity -v -p codesigning 2>/dev/null | grep -q "Teams Wake Dev"; then
-                codesign --force --deep -r="$DR_REQ" --sign "Teams Wake Dev" "$TARGET_APP" 2>/dev/null || true
-            elif security find-identity -v -p codesigning 2>/dev/null | grep -q "Apple Development"; then
-                IDENTITY=$(security find-identity -v -p codesigning 2>/dev/null | grep "Apple Development" | head -n 1 | awk -F '"' '{print $2}')
-                codesign --force --deep -r="$DR_REQ" --sign "$IDENTITY" "$TARGET_APP" 2>/dev/null || true
+            rm -rf "$TARGET_APP"
+            ditto "$TMP_MOUNT/SwaprTrans.app" "$TARGET_APP"
+
+            # Only re-sign locally if the downloaded bundle is ad-hoc (never overwrite a persistent/official cert!)
+            if [ -z "$NEW_AUTH" ]; then
+                if security find-identity -p codesigning 2>/dev/null | grep -qF '"SwaprTrans Code Signing"'; then
+                    codesign --force --deep --sign "SwaprTrans Code Signing" "$TARGET_APP" 2>/dev/null || true
+                    NEW_AUTH=$(codesign -dvv "$TARGET_APP" 2>&1 | grep '^Authority=' | head -n 1 || true)
+                elif security find-identity -v -p codesigning 2>/dev/null | grep -q "Apple Development"; then
+                    IDENTITY=$(security find-identity -v -p codesigning 2>/dev/null | grep "Apple Development" | head -n 1 | awk -F '"' '{print $2}')
+                    codesign --force --deep --sign "$IDENTITY" "$TARGET_APP" 2>/dev/null || true
+                    NEW_AUTH=$(codesign -dvv "$TARGET_APP" 2>&1 | grep '^Authority=' | head -n 1 || true)
+                fi
+            fi
+
+            # One-time smooth TCC migration when signing identity changed (e.g. legacy ad-hoc -> persistent cert).
+            # When OLD_AUTH == NEW_AUTH (and non-empty), leave TCC untouched so macOS silently keeps Accessibility!
+            if [ -n "$NEW_AUTH" ] && [ "$OLD_AUTH" != "$NEW_AUTH" ]; then
+                tccutil reset Accessibility com.linrol.SwaprTrans 2>/dev/null || true
             fi
 
             # Clean quarantine attributes to prevent Gatekeeper block
