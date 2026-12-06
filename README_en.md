@@ -50,7 +50,7 @@ It shatters the traditional friction loop: *"select -> copy -> switch app -> pas
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/linrol/swapr-trans.git", from: "1.0.6")
+    .package(url: "https://github.com/linrol/swapr-trans.git", from: "1.0.7")
 ],
 targets: [
     .target(

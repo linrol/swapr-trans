@@ -20,7 +20,7 @@
       heroTitle2: "回车原地覆写。",
       heroSub:
         "在任意聊天框、浏览器或输入区域中划选文字，敲击空格键（默认触发键）瞬起轻盈浮窗；按下回车键，原文原子级蜕变为地道译文！",
-      ctaDownloadHero: "下载 SwaprTrans v1.0.6 (DMG)",
+      ctaDownloadHero: "下载 SwaprTrans v1.0.7 (DMG)",
       metaChip: " Apple 原生神经引擎",
       metaPrivacy: "100% 隐私·不上云",
       metaWeight: "轻量 < 2MB",
@@ -95,11 +95,11 @@
 
       // Install
       installTitle: "快速安装与授权",
-      installStep1: "下载 <strong>SwaprTrans-1.0.6.dmg</strong> 并将 App 拖拽至 <strong>Applications</strong>；",
+      installStep1: "下载 <strong>SwaprTrans-1.0.7.dmg</strong> 并将 App 拖拽至 <strong>Applications</strong>；",
       installStep2: "首次打开：若遇 Gatekeeper 提示，在访达中<strong>右键点击 App → 点击「打开」</strong>；",
       installStep3: "按系统提示授予<strong>「辅助功能」(Accessibility)</strong> 权限，即刻开启选词原地覆写体验；",
       installStep4: "若使用 <strong>Apple 原生端侧模型</strong>，系统首次使用会提示下载离线语言包（亦可在 <strong>系统设置 → 通用 → 语言与地区 → 翻译语言</strong> 提前下载），完成后即可完全脱网离线运行。",
-      btnDownloadBox: "下载 SwaprTrans-1.0.6.dmg (Universal 2)",
+      btnDownloadBox: "下载 SwaprTrans-1.0.7.dmg (Universal 2)",
 
       // Footer & Portal
       footerText: "macOS 极简原生瞬译与原地覆写工具",
@@ -130,7 +130,7 @@
       heroTitle2: "Enter to In-Place Rewrite.",
       heroSub:
         "Select text anywhere and hit Space (default shortcut) to summon instant translation. Press Enter to atomically rewrite in-place without copy-pasting.",
-      ctaDownloadHero: "Download SwaprTrans v1.0.6 (DMG)",
+      ctaDownloadHero: "Download SwaprTrans v1.0.7 (DMG)",
       metaChip: " Apple Native Neural Engine",
       metaPrivacy: "100% Private · On-Device",
       metaWeight: "Lightweight < 2MB",
@@ -205,11 +205,11 @@
 
       // Install
       installTitle: "Quick Start & Setup",
-      installStep1: "Download <strong>SwaprTrans-1.0.6.dmg</strong> and drag the App to <strong>Applications</strong>;",
+      installStep1: "Download <strong>SwaprTrans-1.0.7.dmg</strong> and drag the App to <strong>Applications</strong>;",
       installStep2: "First run: if prompted by Gatekeeper, right-click <strong>SwaprTrans.app → Open</strong> in Finder;",
       installStep3: "Grant <strong>Accessibility</strong> permission to allow instant selection detection and in-place rewrite;",
       installStep4: "If using the <strong>Apple Native On-Device engine</strong>, macOS will prompt you to download the offline language pack on first use (or pre-download in <strong>System Settings → General → Language & Region → Translation Languages</strong>). Once downloaded, it operates 100% offline.",
-      btnDownloadBox: "Download SwaprTrans-1.0.6.dmg (Universal 2)",
+      btnDownloadBox: "Download SwaprTrans-1.0.7.dmg (Universal 2)",
 
       // Footer & Portal
       footerText: "Native macOS in-place translation and rewriting",
